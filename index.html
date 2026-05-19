@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Nusantara | Authentic Indonesian Coffee</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+
+    <!-- Google Fonts for Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration & Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            coffee: '#6F4E37',   /* Coffee Brown */
+                            cream: '#F5E6CA',    /* Cream */
+                            dark: '#3E2723',     /* Dark Brown */
+                            white: '#FFFFFF'     /* White */
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS for features not easily handled by basic Tailwind */
+
+        /* Smooth scrolling offset for fixed navbar */
+        html {
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FAFAFA;
+            /* Slightly off-white for better contrast */
+            color: #3E2723;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Fade In Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover effects for cards */
+        .menu-card,
+        .gallery-img {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(111, 78, 55, 0.15);
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            z-index: 10;
+        }
+
+        /* Hero Overlay */
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(62, 39, 35, 0.8), rgba(62, 39, 35, 0.4));
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F5E6CA;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #6F4E37;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3E2723;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav id="navbar"
+        class="fixed w-full z-50 top-0 transition-all duration-300 bg-brand-white shadow-md text-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-mug-hot text-brand-coffee text-2xl mr-2"></i>
+                    <span class="font-heading font-bold text-2xl tracking-wider text-brand-dark uppercase">Kopi
+                        Nusantara</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="nav-link font-medium hover:text-brand-coffee transition">Home</a>
+                    <a href="#about" class="nav-link font-medium hover:text-brand-coffee transition">About</a>
+                    <a href="#menu" class="nav-link font-medium hover:text-brand-coffee transition">Menu</a>
+                    <a href="#gallery" class="nav-link font-medium hover:text-brand-coffee transition">Gallery</a>
+                    <a href="#reviews" class="nav-link font-medium hover:text-brand-coffee transition">Reviews</a>
+                    <a href="#contact" class="nav-link font-medium hover:text-brand-coffee transition">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-dark hover:text-brand-coffee focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-brand-white border-t border-brand-cream absolute w-full shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#home"
+                    class="mobile-link block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-coffee">Home</a>
+                <a href="#about"
+                    class="mobile-link block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-coffee">About</a>
+                <a href="#menu"
+                    class="mobile-link block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-coffee">Menu</a>
+                <a href="#gallery"
+                    class="mobile-link block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-coffee">Gallery</a>
+                <a href="#reviews"
+                    class="mobile-link block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-coffee">Reviews</a>
+                <a href="#contact"
+                    class="mobile-link block px-3 py-2 text-base font-medium hover:bg-brand-cream hover:text-brand-coffee">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative h-screen flex items-center justify-center">
+        <!-- Background Image -->
+        <div class="absolute inset-0 w-full h-full">
+            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                alt="Coffee Shop Interior" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto reveal mt-16">
+            <h1 class="text-4xl md:text-6xl font-heading font-bold text-brand-white leading-tight mb-6 uppercase">
+                Taste Authentic <br> <span class="text-brand-cream">Indonesian Coffee</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
+                Kopi Nusantara menyajikan kopi pilihan dari berbagai daerah di Indonesia dengan cita rasa terbaik.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#menu"
+                    class="bg-brand-coffee text-brand-white px-8 py-3 rounded-full font-semibold hover:bg-brand-dark transition duration-300 shadow-lg">
+                    ORDER NOW
+                </a>
+                <a href="#menu"
+                    class="bg-transparent border-2 border-brand-cream text-brand-cream px-8 py-3 rounded-full font-semibold hover:bg-brand-cream hover:text-brand-dark transition duration-300">
+                    VIEW MENU
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="py-24 bg-brand-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="reveal">
+                    <h4 class="text-brand-coffee font-semibold tracking-widest uppercase mb-2">About Us</h4>
+                    <h2 class="text-4xl font-heading font-bold text-brand-dark mb-6">Cerita Singkat Kami</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Kopi Nusantara adalah UMKM lokal yang berdiri sejak 2020. Kami berkomitmen untuk menyajikan kopi
+                        berkualitas tinggi dari petani lokal Indonesia dan mendukung ekonomi kreatif bangsa.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Setiap biji kopi yang kami seduh membawa cerita dari tanah asalnya, dipanggang dengan penuh
+                        dedikasi untuk menghadirkan kehangatan dalam setiap cangkir.
+                    </p>
+                    <a href="#contact"
+                        class="inline-block bg-brand-dark text-brand-white px-6 py-3 rounded uppercase text-sm font-semibold hover:bg-brand-coffee transition shadow-md">
+                        Read More
+                    </a>
+                </div>
+                <!-- Image -->
+                <div class="relative reveal">
+                    <div class="absolute inset-0 bg-brand-cream rounded-lg transform translate-x-4 translate-y-4"></div>
+                    <img src="https://images.unsplash.com/photo-1507915135761-41a0a222c709?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Barista pouring coffee"
+                        class="relative z-10 rounded-lg shadow-xl w-full object-cover h-96">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MENU SECTION ================= -->
+    <section id="menu" class="py-24 bg-brand-cream/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h4 class="text-brand-coffee font-semibold tracking-widest uppercase mb-2">Our Menu</h4>
+                <h2 class="text-4xl font-heading font-bold text-brand-dark">Favorites to Savor</h2>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Item 1 -->
+                <div class="menu-card bg-brand-white rounded-xl overflow-hidden shadow-md reveal">
+                    <img src="https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60"
+                        alt="Es Kopi Susu" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-2">ES KOPI SUSU</h3>
+                        <p class="text-brand-coffee font-semibold text-lg mb-4">Rp 18.000</p>
+                        <button
+                            class="w-full bg-brand-white border border-brand-coffee text-brand-coffee py-2 rounded font-medium hover:bg-brand-coffee hover:text-brand-white transition"
+                            onclick="orderItem('Es Kopi Susu')">
+                            ORDER
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-card bg-brand-white rounded-xl overflow-hidden shadow-md reveal"
+                    style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1499961024600-ad094db305cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60"
+                        alt="Kopi Aren" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-2">KOPI AREN</h3>
+                        <p class="text-brand-coffee font-semibold text-lg mb-4">Rp 20.000</p>
+                        <button
+                            class="w-full bg-brand-white border border-brand-coffee text-brand-coffee py-2 rounded font-medium hover:bg-brand-coffee hover:text-brand-white transition"
+                            onclick="orderItem('Kopi Aren')">
+                            ORDER
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-card bg-brand-white rounded-xl overflow-hidden shadow-md reveal"
+                    style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60"
+                        alt="Kopi Nusantara" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-2">KOPI NUSANTARA</h3>
+                        <p class="text-brand-coffee font-semibold text-lg mb-4">Rp 22.000</p>
+                        <button
+                            class="w-full bg-brand-white border border-brand-coffee text-brand-coffee py-2 rounded font-medium hover:bg-brand-coffee hover:text-brand-white transition"
+                            onclick="orderItem('Kopi Nusantara')">
+                            ORDER
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-card bg-brand-white rounded-xl overflow-hidden shadow-md reveal"
+                    style="transition-delay: 300ms;">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60"
+                        alt="Cold Brew" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="font-heading font-bold text-xl text-brand-dark mb-2">COLD BREW</h3>
+                        <p class="text-brand-coffee font-semibold text-lg mb-4">Rp 24.000</p>
+                        <button
+                            class="w-full bg-brand-white border border-brand-coffee text-brand-coffee py-2 rounded font-medium hover:bg-brand-coffee hover:text-brand-white transition"
+                            onclick="orderItem('Cold Brew')">
+                            ORDER
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <button
+                    class="bg-brand-dark text-brand-white px-8 py-3 rounded-full hover:bg-brand-coffee transition shadow-md">
+                    VIEW FULL MENU
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GALLERY SECTION ================= -->
+    <section id="gallery" class="py-24 bg-brand-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h4 class="text-brand-coffee font-semibold tracking-widest uppercase mb-2">Gallery</h4>
+                <h2 class="text-4xl font-heading font-bold text-brand-dark">Our Shop & Coffee</h2>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <div class="gallery-img rounded-lg overflow-hidden h-full col-span-2 row-span-2">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1147&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Vibes" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-img rounded-lg overflow-hidden h-48 md:h-64">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                        alt="Coffee beans" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-img rounded-lg overflow-hidden h-48 md:h-64">
+                    <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                        alt="Latte art" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-img rounded-lg overflow-hidden h-48 md:h-64">
+                    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                        alt="Shop exterior" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-img rounded-lg overflow-hidden h-48 md:h-64">
+                    <img src="https://images.unsplash.com/photo-1525648199074-cee30ba79a4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                        alt="Barista working" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= REVIEWS SECTION ================= -->
+    <section id="reviews" class="py-24 bg-brand-cream text-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h4 class="text-brand-coffee font-semibold tracking-widest uppercase mb-2">Reviews</h4>
+                <h2 class="text-4xl font-heading font-bold text-brand-dark">What Customers Say</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-brand-white p-8 rounded-xl shadow-sm reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 text-xl">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <div class="text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"Kopi enak, tempat nyaman, pelayanan ramah!"</p>
+                    <h5 class="font-bold text-brand-dark">— Andi</h5>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-brand-white p-8 rounded-xl shadow-sm reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 text-xl">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <div class="text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"Rasa kopinya otentik dan harga sangat terjangkau."</p>
+                    <h5 class="font-bold text-brand-dark">— Sinta</h5>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-brand-white p-8 rounded-xl shadow-sm reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 text-xl">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <div class="text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"Tempat terbaik untuk nongkrong dan kerja."</p>
+                    <h5 class="font-bold text-brand-dark">— Dika</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="py-24 bg-brand-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h4 class="text-brand-coffee font-semibold tracking-widest uppercase mb-2">Contact Us</h4>
+                <h2 class="text-4xl font-heading font-bold text-brand-dark">Get in Touch</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- Contact Form -->
+                <div class="lg:col-span-1 reveal">
+                    <h3 class="text-xl font-bold mb-6 font-heading">SEND US A MESSAGE</h3>
+                    <form onsubmit="event.preventDefault(); alert('Pesan berhasil terkirim! Terima kasih.');">
+                        <div class="mb-4">
+                            <input type="text" placeholder="Your Name" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-brand-coffee focus:ring-1 focus:ring-brand-coffee bg-gray-50">
+                        </div>
+                        <div class="mb-4">
+                            <input type="email" placeholder="Email" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-brand-coffee focus:ring-1 focus:ring-brand-coffee bg-gray-50">
+                        </div>
+                        <div class="mb-6">
+                            <textarea rows="4" placeholder="Message" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-brand-coffee focus:ring-1 focus:ring-brand-coffee bg-gray-50 resize-none"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-brand-dark text-brand-white py-3 rounded font-bold hover:bg-brand-coffee transition uppercase tracking-wider">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="lg:col-span-1 reveal" style="transition-delay: 100ms;">
+                    <h3 class="text-xl font-bold mb-6 font-heading">FIND US</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot text-brand-coffee text-xl mt-1 w-8"></i>
+                            <div>
+                                <p class="text-gray-700">Jl. Kopi Nusantara No. 10<br>Yogyakarta, Indonesia</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone text-brand-coffee text-xl w-8"></i>
+                            <p class="text-gray-700">0812-3456-7890</p>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope text-brand-coffee text-xl w-8"></i>
+                            <p class="text-gray-700">hello@kopinusantara.id</p>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-regular fa-clock text-brand-coffee text-xl w-8"></i>
+                            <p class="text-gray-700">Mon - Sun 08:00 - 22:00</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Google Maps (Embedded) -->
+                <div class="lg:col-span-1 reveal" style="transition-delay: 200ms;">
+                    <h3 class="text-xl font-bold mb-6 font-heading">OUR LOCATION</h3>
+                    <div class="w-full h-64 bg-gray-200 rounded overflow-hidden shadow-inner">
+                        <!-- Embed a map for The Lab Kelapa Gading -->
+                        <iframe
+                            src="https://maps.google.com/maps?q=The%20Lab%20Kelapa%20Gading&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-brand-dark text-brand-cream py-8 border-t-4 border-brand-coffee relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+
+            <div class="flex space-x-4 mb-4 md:mb-0">
+                <a href="https://www.instagram.com/thelab_indonesia/" target="_blank" rel="noopener noreferrer"
+                    class="w-10 h-10 rounded-full bg-brand-coffee flex items-center justify-center text-brand-white hover:bg-brand-cream hover:text-brand-dark transition">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://wa.me/6285888857742" target="_blank" rel="noopener noreferrer"
+                    class="w-10 h-10 rounded-full bg-brand-coffee flex items-center justify-center text-brand-white hover:bg-brand-cream hover:text-brand-dark transition">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+                <a href="https://www.facebook.com/thelab.id/" target="_blank" rel="noopener noreferrer"
+                    class="w-10 h-10 rounded-full bg-brand-coffee flex items-center justify-center text-brand-white hover:bg-brand-cream hover:text-brand-dark transition">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+            </div>
+
+            <p class="text-sm font-light">
+                &copy; 2026 Kopi Nusantara. All Rights Reserved.
+            </p>
+
+            <!-- Scroll to top button -->
+            <button onclick="window.scrollTo(0,0)"
+                class="absolute right-8 top-1/2 transform -translate-y-1/2 w-10 h-10 bg-brand-coffee text-brand-white rounded shadow hover:bg-brand-cream hover:text-brand-dark transition flex items-center justify-center hidden md:flex">
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Scroll Animation (Reveal elements on scroll)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            revealElements.forEach((el) => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+
+        // 3. Simple Interaction for Ordering
+        function orderItem(itemName) {
+            // Using custom modal logic instead of alert to match best practices
+            const message = `Order for ${itemName} has been added to cart!`;
+
+            // Create a toast notification
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-brand-coffee text-brand-white px-6 py-3 rounded shadow-lg transform transition-all duration-300 z-50 flex items-center gap-3';
+            toast.innerHTML = `<i class="fa-solid fa-check-circle"></i> ${message}`;
+
+            document.body.appendChild(toast);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
